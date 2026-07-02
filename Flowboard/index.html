@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowBoard — Personal Productivity Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-gray-100 overflow-x-hidden">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-1/2 -right-1/2 w-full h-full bg-gradient-to-br from-blue-500/5 to-purple-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-1/2 -left-1/4 w-3/4 h-3/4 bg-gradient-to-tr from-cyan-500/3 to-blue-500/3 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10">
+        <!-- Header -->
+        <header class="border-b border-white/5 backdrop-blur-md bg-white/2 sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-0">
+                    <div class="flex items-center gap-3 flex-1">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-400 shadow-lg shadow-indigo-500/20">
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 3C7.031 3 3 7.031 3 12s4.031 9 9 9 9-4.031 9-9-4.031-9-9-9Z" fill="rgba(255,255,255,0.18)"/>
+                                <path d="M8.5 12.5L11 15l5.5-6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <h1 class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent truncate">FlowBoard</h1>
+                            <p class="text-xs sm:text-sm text-gray-400 mt-1" id="greeting">Good morning</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 sm:gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                        <span class="text-xs sm:text-sm text-gray-400" id="currentDate"></span>
+                        <button id="themeToggle" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors border border-white/10 flex-shrink-0">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+            <!-- Top Row: Weather + Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+                
+                <!-- Weather Widget -->
+                <div class="glass-card">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between mb-4 gap-3">
+                        <div>
+                            <h2 class="section-label truncate">Weather</h2>
+                            <p class="text-xs text-gray-400 mt-1">Choose a Ghana region or detect your location.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="detectLocationBtn" class="px-3 py-2 text-xs rounded-lg bg-white/5 hover:bg-white/10 transition text-gray-100">Detect location</button>
+                            <button id="refreshWeather" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition flex-shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center gap-3 mb-4">
+                        <label for="regionSelect" class="text-xs uppercase tracking-[0.16em] text-gray-400">Region</label>
+                        <select id="regionSelect" class="w-full sm:w-auto bg-slate-950/60 border border-white/10 rounded-xl px-3 py-2 text-gray-100 text-sm outline-none focus:border-cyan-400">
+                        </select>
+                    </div>
+                    <div id="weatherContent" class="space-y-2">
+                        <div class="h-12 bg-white/5 rounded animate-pulse"></div>
+                        <div class="h-4 bg-white/5 rounded w-3/4 animate-pulse"></div>
+                    </div>
+                </div>
+
+                <!-- Daily Motivation Quote -->
+                <div class="glass-card md:col-span-2">
+                    <h2 class="section-label mb-4">Today's Motivation</h2>
+                    <div id="quoteContent" class="space-y-3">
+                        <div class="h-12 bg-white/5 rounded animate-pulse"></div>
+                        <div class="h-4 bg-white/5 rounded w-1/3 animate-pulse"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- KPI Tracking Grid -->
+            <section class="mb-6 sm:mb-8">
+                <div class="glass-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="section-label text-sm text-gray-400 uppercase tracking-wide">Daily Habits & Milestones</h2>
+                        <button id="addKpiBtn" class="px-4 py-2 bg-indigo-600 hover:opacity-90 rounded-lg transition-all duration-300 text-sm font-medium shadow-lg text-white w-auto">+ Add Habit</button>
+                    </div>
+
+                    <div class="pt-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kpiGrid">
+                            <!-- KPI cards will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes & Scratchpad -->
+            <section class="mb-6 sm:mb-8">
+                <div class="glass-card">
+                    <h2 class="section-label text-sm text-gray-400 uppercase tracking-wide mb-2">Quick Notes</h2>
+                    <textarea id="notepad" placeholder="Your thoughts, ideas, to-do's... (auto-saved)" class="w-full h-28 sm:h-32 bg-transparent border-0 focus:outline-none resize-none placeholder-gray-500 text-gray-100 text-sm sm:text-base"></textarea>
+                    <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <span id="noteSaveStatus" class="text-xs text-gray-500 order-2 sm:order-1">Auto-saving enabled</span>
+                        <button id="clearNotesBtn" class="px-3 py-1 text-sm bg-red-500/20 hover:bg-red-500/30 text-red-300 rounded transition-colors border border-red-500/30 order-1 sm:order-2 w-full sm:w-auto">Clear</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weekly Overview (Future) -->
+            <section>
+                <div class="glass-card">
+                    <h2 class="section-label text-sm text-gray-400 uppercase tracking-wide mb-2">This Week</h2>
+                    <div id="weeklyStats" class="grid grid-cols-7 gap-2">
+                        <!-- Weekly data will go here -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+            <div class="glass-card mt-6 text-gray-400 text-xs sm:text-sm">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <span>FlowBoard — Personal Productivity Tracker</span>
+                    <span>Built to help you track habits, notes, and daily progress.</span>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Modal for Adding KPI -->
+        <div id="kpiModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4 sm:p-0">
+            <div class="glass-card w-full max-w-md mx-auto">
+                <h3 class="text-lg sm:text-xl font-bold mb-4">Add New Habit</h3>
+                <input id="kpiInput" type="text" placeholder="e.g., Morning Exercise, Read 30 min..." class="w-full px-3 sm:px-4 py-2 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:border-blue-400 focus:bg-white/10 mb-4 transition-all text-sm sm:text-base">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="kpiSave" class="flex-1 px-4 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg hover:from-blue-600 hover:to-cyan-600 transition-all duration-200 font-medium text-sm sm:text-base">Add</button>
+                    <button id="kpiCancel" class="flex-1 px-4 py-2 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition-colors text-sm sm:text-base">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+ <script src="index.js"></script>
+  
+
+
+</body>
+</html>
